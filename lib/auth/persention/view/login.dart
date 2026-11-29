@@ -6,10 +6,10 @@ import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/auth/widgets/custom_option.dart';
-import 'package:zajel_run/auth/widgets/custom_or.dart';
-import 'package:zajel_run/auth/widgets/custom_remmimber.dart';
-import 'package:zajel_run/auth/widgets/custom_singup.dart';
+import 'package:zajel_run/auth/persention/view/widgets/custom_option.dart';
+import 'package:zajel_run/auth/persention/view/widgets/custom_or.dart';
+import 'package:zajel_run/auth/persention/view/widgets/custom_remmimber.dart';
+import 'package:zajel_run/auth/persention/view/widgets/custom_singup.dart';
 
 import 'package:zajel_run/widgets/CustomTextField.dart';
 import 'package:zajel_run/widgets/background.dart';

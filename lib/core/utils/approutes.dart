@@ -1,9 +1,9 @@
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/app.dart';
-import 'package:zajel_run/auth/forgetpassword.dart';
-import 'package:zajel_run/auth/login.dart';
-import 'package:zajel_run/auth/sinup.dart';
-import 'package:zajel_run/auth/verify_account.dart';
+import 'package:zajel_run/auth/persention/view/forgetpassword.dart';
+import 'package:zajel_run/auth/persention/view/login.dart';
+import 'package:zajel_run/auth/persention/view/sinup.dart';
+import 'package:zajel_run/auth/persention/view/verify_account.dart';
 import 'package:zajel_run/homepage/notifiction_screen.dart';
 import 'package:zajel_run/homepage/widgets/notifictionModel.dart';
 import 'package:zajel_run/splash/splash.dart';

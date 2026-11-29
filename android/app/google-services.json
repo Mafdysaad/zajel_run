@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "584731502364",
+    "project_id": "barq-bus",
+    "storage_bucket": "barq-bus.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:584731502364:android:fd82d721ac0415f77a3cd9",
+        "android_client_info": {
+          "package_name": "com.example.zajel_run"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCJl8gwQVfM1lFp1KLkhPjXUgB5onTxMhc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -30,6 +30,8 @@ environment:
 dependencies:
   cupertino_icons: ^1.0.8
   device_preview: ^1.2.0
+  firebase_auth: ^7.1.0
+  firebase_core: ^5.2.0
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -37,6 +39,7 @@ dependencies:
   flutter_polyline_points: null
   go_router: ^18.1.4
   google_maps_flutter: ^2.19.0
+  google_sign_in: ^7.2.0
   http: null
   intl: null
   location: ^10.2.0

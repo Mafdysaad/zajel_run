@@ -5,7 +5,7 @@ import 'package:pinput/pinput.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/auth/widgets/resendcodeTimer.dart';
+import 'package:zajel_run/auth/persention/view/widgets/resendcodeTimer.dart';
 import 'package:zajel_run/widgets/background.dart';
 import 'package:zajel_run/widgets/circuleshap.dart';
 import 'package:zajel_run/widgets/custom_buttom.dart';

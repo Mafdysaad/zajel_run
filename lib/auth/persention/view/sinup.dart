@@ -1,24 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
+import 'package:zajel_run/auth/persention/view/widgets/custom_singup.dart';
+import 'package:zajel_run/auth/persention/view/widgets/police.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/auth/widgets/custom_singup.dart';
 import 'package:zajel_run/widgets/CustomTextField.dart';
 import 'package:zajel_run/widgets/background.dart';
 import 'package:zajel_run/widgets/circuleshap.dart';
 import 'package:zajel_run/widgets/custom_buttom.dart';
 
-class Forgetpassword extends StatefulWidget {
-  const Forgetpassword({super.key});
+class Sinup extends StatelessWidget {
+  const Sinup({super.key});
 
-  @override
-  State<Forgetpassword> createState() => _VerifyAccountState();
-}
-
-class _VerifyAccountState extends State<Forgetpassword> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
@@ -50,34 +45,52 @@ class _VerifyAccountState extends State<Forgetpassword> {
             ),
             Spacer(),
             Text(
-              l10n.forgotPassword,
+              l10n.getStartedToday,
               textAlign: TextAlign.left,
               style: Fontstyle.openSansBold38(context),
             ),
           ],
         ),
         bodychild: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: 40),
+            SizedBox(height: 15),
             CustomTextField(
+              icon: Icons.person_sharp,
+              title: l10n.fullName,
+              keyboardtype: TextInputType.text,
+            ),
+            SizedBox(height: 20),
+            CustomTextField(
+              icon: Icons.mail_outline,
               title: l10n.emailAddress,
-              icon: Icons.email_outlined,
               keyboardtype: TextInputType.emailAddress,
+            ),
+            SizedBox(height: 20),
+            CustomTextField(
+              icon: Icons.lock,
+              title: l10n.password,
+              keyboardtype: TextInputType.emailAddress,
+            ),
+            SizedBox(height: 10),
+            CustomAgreementCheckbox(
+              onChanged: (value) {},
+              value: false,
+              onPrivacyTap: () {},
+              onAgreementTap: () {},
             ),
             SizedBox(height: 30),
             CustomButtom(
               backgroundColor: Color(ColorsApp.appBarColor),
               width: double.infinity,
               textColor: Colors.white,
-              title: l10n.sendCode,
+              title: l10n.createAccount,
               onpressed: () {
                 context.push(Approutes.kverifyAccount);
               },
             ),
-            SizedBox(height: 40),
             Cusomsingup(
-              textone: l10n.goBackTo,
+              textone: l10n.alreadyHaveAnAccount,
               textwo: l10n.login,
               onTap: () {
                 context.push(Approutes.kLogin);
