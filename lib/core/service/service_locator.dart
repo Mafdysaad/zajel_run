@@ -1,10 +1,15 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
 import 'package:zajel_run/core/auth/token_manager.dart';
 import 'package:zajel_run/core/network/api_constants.dart';
-import 'package:zajel_run/core/network/api_endpoints.dart';
+
 import 'package:zajel_run/core/network/api_interceptor.dart';
 import 'package:zajel_run/core/network/api_client.dart';
+import 'package:zajel_run/features/auth/data/repo/auth_repository_impl.dart';
+import 'package:zajel_run/features/auth/domain/repo/auth_repository.dart';
+import 'package:zajel_run/features/auth/domain/usecase/register_use_case.dart';
+import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
 
 final getIt = GetIt.instance;
 Future<void> setup() async {
@@ -20,4 +25,11 @@ Future<void> setup() async {
         ..interceptors.add(ApiInterceptor(tokenManager: getIt<TokenManager>())),
     ),
   );
+  getIt.registerLazySingleton<AuthRepository>(
+    () => AuthRepositoryImpl(remotedatasource: getIt(), tokenManager: getIt()),
+  );
+
+  getIt.registerLazySingleton(() => RegisterUseCase(authRepository: getIt()));
+
+  getIt.registerFactory(() => AuthCubit(registerUseCase: getIt()));
 }

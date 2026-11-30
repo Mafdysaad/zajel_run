@@ -1,29 +1,54 @@
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/app.dart';
-import 'package:zajel_run/auth/persention/view/forgetpassword.dart';
-import 'package:zajel_run/auth/persention/view/login.dart';
-import 'package:zajel_run/auth/persention/view/sinup.dart';
-import 'package:zajel_run/auth/persention/view/verify_account.dart';
-import 'package:zajel_run/homepage/notifiction_screen.dart';
-import 'package:zajel_run/homepage/widgets/notifictionModel.dart';
-import 'package:zajel_run/splash/splash.dart';
-import 'package:zajel_run/ticket/widgets/ticetdatiels.dart';
+import 'package:zajel_run/core/service/service_locator.dart';
+import 'package:zajel_run/features/auth/persention/view/forgetpassword.dart';
+import 'package:zajel_run/features/auth/persention/view/login.dart';
+import 'package:zajel_run/features/auth/persention/view/sinup.dart';
+import 'package:zajel_run/features/auth/persention/view/verify_account.dart';
+import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
+import 'package:zajel_run/features/passenger/homepage/notifiction_screen.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/notifictionModel.dart';
+import 'package:zajel_run/features/passenger/splash/splash.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/ticetdatiels.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 abstract class Approutes {
   static String kHomeRoute = '/homepage';
   static String kTicetdatiels = '/kTicetdatiels';
   static String kNotifictionScreen = '/KnotifictionScreen';
+
   static String kSinup = '/sinup';
   static String kLogin = '/Login';
   static String kForgetpassword = '/Forgetpassword';
   static String kverifyAccount = '/verifyAccount';
-  // GetIt getIt = GetIt.instance;
-  static GoRouter routes = GoRouter(
+
+  static final GoRouter routes = GoRouter(
     routes: [
       GoRoute(path: '/', builder: (context, state) => const Splash()),
+
+      // Authentication Shell
+      ShellRoute(
+        builder: (context, state, child) {
+          return BlocProvider(create: (_) => getIt<AuthCubit>(), child: child);
+        },
+        routes: [
+          GoRoute(path: kSinup, builder: (context, state) => const Sinup()),
+          GoRoute(path: kLogin, builder: (context, state) => const LoginPage()),
+          GoRoute(
+            path: kForgetpassword,
+            builder: (context, state) => const Forgetpassword(),
+          ),
+          GoRoute(
+            path: kverifyAccount,
+            builder: (context, state) => const VerifyAccount(),
+          ),
+        ],
+      ),
+
+      // Main App
       GoRoute(path: kHomeRoute, builder: (context, state) => const App()),
-      GoRoute(path: kSinup, builder: (context, state) => const Sinup()),
-      GoRoute(path: kLogin, builder: (context, state) => const LoginPage()),
+
       GoRoute(
         path: kNotifictionScreen,
         builder: (context, state) => NotificationsScreen(
@@ -49,17 +74,10 @@ abstract class Approutes {
           ],
         ),
       ),
+
       GoRoute(
         path: kTicetdatiels,
         builder: (context, state) => const Ticetdatiels(),
-      ),
-      GoRoute(
-        path: kForgetpassword,
-        builder: (context, state) => const Forgetpassword(),
-      ),
-      GoRoute(
-        path: kverifyAccount,
-        builder: (context, state) => const VerifyAccount(),
       ),
     ],
   );
