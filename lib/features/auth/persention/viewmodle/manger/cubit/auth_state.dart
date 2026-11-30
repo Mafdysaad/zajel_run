@@ -1,42 +1,35 @@
-part of 'auth_cubit.dart';
+import 'package:equatable/equatable.dart';
+import 'package:zajel_run/features/auth/data/models/register_model/register_model.dart';
 
-@immutable
-sealed class AuthState {
+abstract class AuthState extends Equatable {
   const AuthState();
+
+  @override
+  List<Object?> get props => [];
 }
 
-final class AuthInitial extends AuthState {}
+class AuthInitial extends AuthState {
+  const AuthInitial();
+}
 
 class AuthLoading extends AuthState {
   const AuthLoading();
 }
 
-class AuthAuthenticated extends AuthState {
-  // final UserEntity user;
+class RegisterSuccess extends AuthState {
+  final RegisterModel registerModel;
 
-  // const AuthAuthenticated(this.user);
+  const RegisterSuccess(this.registerModel);
+
+  @override
+  List<Object?> get props => [registerModel];
 }
 
-class AuthRegistered extends AuthState {
-  final RegisterModel result;
-  const AuthRegistered(this.result);
-}
-
-class AuthUnauthenticated extends AuthState {
-  const AuthUnauthenticated();
-}
-
-class AuthPasswordResetSent extends AuthState {
+class AuthFailure extends AuthState {
   final String message;
 
-  const AuthPasswordResetSent(this.message);
-}
+  const AuthFailure(this.message);
 
-class AuthPasswordResetCompleted extends AuthState {
-  const AuthPasswordResetCompleted();
-}
-
-class AuthError extends AuthState {
-  final String message;
-  const AuthError(this.message);
+  @override
+  List<Object?> get props => [message];
 }

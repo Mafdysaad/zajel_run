@@ -5,11 +5,11 @@ import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/auth/persention/view/widgets/custom_singup.dart';
-import 'package:zajel_run/widgets/CustomTextField.dart';
-import 'package:zajel_run/widgets/background.dart';
-import 'package:zajel_run/widgets/circuleshap.dart';
-import 'package:zajel_run/widgets/custom_buttom.dart';
+import 'package:zajel_run/features/auth/persention/view/widgets/custom_singup.dart';
+import 'package:zajel_run/core/widgets/CustomTextField.dart';
+import 'package:zajel_run/core/widgets/background.dart';
+import 'package:zajel_run/core/widgets/circuleshap.dart';
+import 'package:zajel_run/core/widgets/custom_buttom.dart';
 
 class Forgetpassword extends StatefulWidget {
   const Forgetpassword({super.key});
