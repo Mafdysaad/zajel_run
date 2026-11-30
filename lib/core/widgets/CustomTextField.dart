@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 class CustomTextField extends StatefulWidget {
   final String title;
   final IconData icon;
+  final IconData? suffixIcon;
   final TextInputType? keyboardtype;
 
   const CustomTextField({
     super.key,
+    this.suffixIcon,
     required this.title,
     required this.icon,
     required this.keyboardtype,
@@ -34,6 +36,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
     super.dispose();
   }
 
+  bool show = true;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
@@ -41,9 +44,18 @@ class _CustomTextFieldState extends State<CustomTextField> {
       child: TextField(
         controller: controller,
         focusNode: focusNode,
+        obscureText: widget.suffixIcon != null ? show : false,
         keyboardType: widget.keyboardtype,
         decoration: InputDecoration(
           labelText: widget.title,
+          suffixIcon: InkWell(
+            child: Icon(widget.suffixIcon),
+            onTap: () {
+              setState(() {
+                show = !show;
+              });
+            },
+          ),
           prefixIcon: Icon(widget.icon),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
           enabledBorder: OutlineInputBorder(

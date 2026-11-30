@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/reservation/slecet_your_seat.dart';
-import 'package:zajel_run/reservation/widgets/horizontalCalendar.dart';
-import 'package:zajel_run/reservation/widgets/slectedTicketcard.dart';
-import 'package:zajel_run/ticket/modles/ticketmodel.dart';
-import 'package:zajel_run/ticket/widgets/TicketCard.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
-import 'package:zajel_run/widgets/background.dart';
+import 'package:zajel_run/features/passenger/reservation/slecet_your_seat.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/horizontalCalendar.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/slectedTicketcard.dart';
+import 'package:zajel_run/features/passenger/ticket/modles/ticketmodel.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/TicketCard.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
+import 'package:zajel_run/core/widgets/background.dart';
 
 class Reservationpage extends StatelessWidget {
   const new({super.key});

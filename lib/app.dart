@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:zajel_run/busIfo/businfo.dart';
+import 'package:zajel_run/features/passenger/busIfo/businfo.dart';
 
 import 'package:zajel_run/core/const/colors/colors_app.dart';
-import 'package:zajel_run/homepage/homepage.dart';
+import 'package:zajel_run/features/passenger/homepage/homepage.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/profile/myprofile.dart';
-import 'package:zajel_run/ticket/myticet.dart';
+import 'package:zajel_run/features/passenger/profile/myprofile.dart';
+import 'package:zajel_run/features/passenger/ticket/myticet.dart';
 
 class App extends StatefulWidget {
   const App({super.key});

@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
-import 'package:zajel_run/splash/views/slidingtext.dart';
+import 'package:zajel_run/features/passenger/splash/views/slidingtext.dart';
 
 class Splashbody extends StatefulWidget {
   const Splashbody({super.key});

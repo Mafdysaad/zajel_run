@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:zajel_run/core/const/size_config.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/widgets/custom_News_card.dart';
+import 'package:zajel_run/core/widgets/custom_News_card.dart';
 
 class Advertisements extends StatefulWidget {
   const Advertisements({super.key});

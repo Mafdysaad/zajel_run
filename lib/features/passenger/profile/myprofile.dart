@@ -4,11 +4,11 @@ import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/profile/widgets/accountItems.dart';
-import 'package:zajel_run/profile/widgets/custom_Avatar%20copy.dart';
-import 'package:zajel_run/profile/widgets/logout_dalige.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
-import 'package:zajel_run/widgets/background.dart';
+import 'package:zajel_run/features/passenger/profile/widgets/accountItems.dart';
+import 'package:zajel_run/features/passenger/profile/widgets/custom_Avatar%20copy.dart';
+import 'package:zajel_run/features/passenger/profile/widgets/logout_dalige.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
+import 'package:zajel_run/core/widgets/background.dart';
 
 class MyProfile extends StatelessWidget {
   const new({super.key});

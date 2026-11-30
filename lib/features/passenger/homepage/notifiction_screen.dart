@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:zajel_run/homepage/widgets/notifictionModel.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/notifictionModel.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
 
 class NotificationsScreen extends StatefulWidget {

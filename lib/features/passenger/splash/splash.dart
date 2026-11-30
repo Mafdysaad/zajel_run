@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:zajel_run/splash/views/splashbody.dart';
+import 'package:zajel_run/features/passenger/splash/views/splashbody.dart';
 
 class Splash extends StatefulWidget {
   const new({super.key});

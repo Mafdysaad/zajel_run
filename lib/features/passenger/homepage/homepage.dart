@@ -3,10 +3,10 @@ import 'package:zajel_run/core/const/colors/colors_app.dart' show ColorsApp;
 import 'package:zajel_run/core/utils/fontStryle.dart';
 
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/homepage/widgets/advertisements.dart';
-import 'package:zajel_run/homepage/widgets/customappbar.dart';
-import 'package:zajel_run/homepage/widgets/reservationCard.dart';
-import 'package:zajel_run/widgets/background.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/advertisements.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/customappbar.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/reservationCard.dart';
+import 'package:zajel_run/core/widgets/background.dart';
 
 class Homepage extends StatefulWidget {
   const Homepage({super.key});

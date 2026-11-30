@@ -3,16 +3,16 @@ import 'package:go_router/go_router.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/reservation/widgets/contact_infor.dart';
-import 'package:zajel_run/reservation/widgets/payment_detials.dart';
-import 'package:zajel_run/reservation/widgets/payment_method.dart';
-import 'package:zajel_run/ticket/modles/ticketmodel.dart';
-import 'package:zajel_run/ticket/widgets/TicketCard.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/contact_infor.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/payment_detials.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/payment_method.dart';
+import 'package:zajel_run/features/passenger/ticket/modles/ticketmodel.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/TicketCard.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
 
-import 'package:zajel_run/widgets/background.dart';
-import 'package:zajel_run/widgets/custom_buttom.dart';
-import 'package:zajel_run/widgets/section_title.dart';
+import 'package:zajel_run/core/widgets/background.dart';
+import 'package:zajel_run/core/widgets/custom_buttom.dart';
+import 'package:zajel_run/core/widgets/section_title.dart';
 
 class PassanegerDetiails extends StatelessWidget {
   const new({super.key});

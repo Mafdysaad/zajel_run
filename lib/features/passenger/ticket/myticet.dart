@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/ticket/modles/ticketmodel.dart';
-import 'package:zajel_run/ticket/widgets/TicketCard.dart';
-import 'package:zajel_run/ticket/widgets/customtickettabs.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
-import 'package:zajel_run/ticket/widgets/ticetdatiels.dart';
-import 'package:zajel_run/widgets/background.dart';
+import 'package:zajel_run/features/passenger/ticket/modles/ticketmodel.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/TicketCard.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/customtickettabs.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/ticetdatiels.dart';
+import 'package:zajel_run/core/widgets/background.dart';
 
 class MyTeicet extends StatefulWidget {
   final VoidCallback onPressed;

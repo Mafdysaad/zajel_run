@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/ticket/modles/ticketmodel.dart';
-import 'package:zajel_run/ticket/widgets/TicketCard.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
+import 'package:zajel_run/features/passenger/ticket/modles/ticketmodel.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/TicketCard.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
 
-import 'package:zajel_run/widgets/background.dart';
+import 'package:zajel_run/core/widgets/background.dart';
 
-import 'package:zajel_run/widgets/rowsection.dart';
-import 'package:zajel_run/widgets/test_qr_page.dart';
-import 'package:zajel_run/widgets/tiketInform.dart';
+import 'package:zajel_run/core/widgets/rowsection.dart';
+import 'package:zajel_run/core/widgets/test_qr_page.dart';
+import 'package:zajel_run/core/widgets/tiketInform.dart';
 
 class Ticetdatiels extends StatelessWidget {
   const new({super.key});

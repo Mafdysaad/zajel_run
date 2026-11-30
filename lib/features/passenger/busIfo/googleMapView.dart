@@ -5,15 +5,15 @@ import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 import 'package:uuid/uuid.dart';
-import 'package:zajel_run/busIfo/modle/destination_modle/destination_modle.dart';
-import 'package:zajel_run/busIfo/modle/location_modle/location_modle.dart';
-import 'package:zajel_run/busIfo/modle/placesmodle/places_modle/places_modle.dart';
-import 'package:zajel_run/busIfo/modle/routes_modle/routes_modle.dart';
-import 'package:zajel_run/busIfo/utils/google_mapp_places_services/googleMapPlacesServices.dart';
-import 'package:zajel_run/busIfo/utils/locationServices/locationservice.dart';
-import 'package:zajel_run/busIfo/utils/map_services.dart';
-import 'package:zajel_run/busIfo/widget/customspartedlistview.dart';
-import 'package:zajel_run/busIfo/widget/customtextfiled.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/destination_modle/destination_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/location_modle/location_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/placesmodle/places_modle/places_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/routes_modle/routes_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/utils/google_mapp_places_services/googleMapPlacesServices.dart';
+import 'package:zajel_run/features/passenger/busIfo/utils/locationServices/locationservice.dart';
+import 'package:zajel_run/features/passenger/busIfo/utils/map_services.dart';
+import 'package:zajel_run/features/passenger/busIfo/widget/customspartedlistview.dart';
+import 'package:zajel_run/features/passenger/busIfo/widget/customtextfiled.dart';
 
 class Googlemapview extends StatefulWidget {
   const Googlemapview({super.key});

@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/const/size_config.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/reservation/passaneger_detiails.dart';
-import 'package:zajel_run/reservation/widgets/bus_seat_selector.dart';
-import 'package:zajel_run/reservation/widgets/legend_item.dart';
-import 'package:zajel_run/ticket/modles/ticketmodel.dart';
-import 'package:zajel_run/ticket/widgets/TicketCard.dart';
-import 'package:zajel_run/ticket/widgets/header.dart';
+import 'package:zajel_run/features/passenger/reservation/passaneger_detiails.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/bus_seat_selector.dart';
+import 'package:zajel_run/features/passenger/reservation/widgets/legend_item.dart';
+import 'package:zajel_run/features/passenger/ticket/modles/ticketmodel.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/TicketCard.dart';
+import 'package:zajel_run/features/passenger/ticket/widgets/header.dart';
 
-import 'package:zajel_run/widgets/background.dart';
-import 'package:zajel_run/widgets/custom_buttom.dart';
+import 'package:zajel_run/core/widgets/background.dart';
+import 'package:zajel_run/core/widgets/custom_buttom.dart';
 
 class SlecetYourSeat extends StatelessWidget {
   const SlecetYourSeat({super.key});

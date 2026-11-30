@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/widgets/custom_buttom.dart';
+import 'package:zajel_run/core/widgets/custom_buttom.dart';
 
 class LogoutDialog extends StatelessWidget {
   final VoidCallback onConfirm;

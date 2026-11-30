@@ -81,5 +81,7 @@
   "markAllRead": "تحديد الكل كمقروء",
   "logoutTitle": "تسجيل الخروج؟",
   "logoutMessage": "هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟",
-  "notifications":"الاشعارات"
+  "notifications":"الاشعارات",
+  "confirmpassword" : "تأكيد كلمة المرور"
+
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/core/utils/responsive_size.dart';
-import 'package:zajel_run/widgets/circuleshap.dart';
+import 'package:zajel_run/core/widgets/circuleshap.dart';
 
 class Header extends StatelessWidget implements PreferredSizeWidget {
   final void Function()? onPressed;

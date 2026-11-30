@@ -256,4 +256,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifications => 'الاشعارات';
+
+  @override
+  String get confirmpassword => 'تأكيد كلمة المرور';
 }

@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:zajel_run/busIfo/modle/destination_modle/destination_modle.dart';
-import 'package:zajel_run/busIfo/modle/location_modle/location_modle.dart';
-import 'package:zajel_run/busIfo/modle/place_datils_modle/place_datils_modle.dart';
-import 'package:zajel_run/busIfo/modle/placesmodle/places_modle/places_modle.dart';
-import 'package:zajel_run/busIfo/modle/routes_modle/routes_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/destination_modle/destination_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/location_modle/location_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/place_datils_modle/place_datils_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/placesmodle/places_modle/places_modle.dart';
+import 'package:zajel_run/features/passenger/busIfo/modle/routes_modle/routes_modle.dart';
 
 class Googlemapplacesservices {
   final String baseurl = "https://maps.googleapis.com/maps/api/place";

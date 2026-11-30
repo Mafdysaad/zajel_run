@@ -1,4 +1,4 @@
-import 'package:zajel_run/auth/data/models/register_model/register_model.dart';
+import 'package:zajel_run/features/auth/data/models/register_model/register_model.dart';
 import 'package:zajel_run/core/network/api_client.dart';
 import 'package:zajel_run/core/network/api_endpoints.dart';
 

@@ -81,5 +81,7 @@
   "markAllRead": "Mark all read",
   "logoutTitle": "Logout?",
   "logoutMessage": "Are you sure you want to log out of your account?",
-  "notifications" : "Notifications"
+  "notifications" : "Notifications",
+  "confirmpassword" : "Confirm password"
+
 }

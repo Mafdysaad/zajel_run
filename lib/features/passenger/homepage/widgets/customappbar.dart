@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart' show Fontstyle;
-import 'package:zajel_run/homepage/widgets/notifiction_icon.dart';
+import 'package:zajel_run/features/passenger/homepage/widgets/notifiction_icon.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
-import 'package:zajel_run/profile/widgets/custom_Avatar%20copy.dart';
-import 'package:zajel_run/widgets/circuleshap.dart';
+import 'package:zajel_run/features/passenger/profile/widgets/custom_Avatar%20copy.dart';
+import 'package:zajel_run/core/widgets/circuleshap.dart';
 
 class Customappbar extends StatelessWidget {
   const Customappbar({super.key});
