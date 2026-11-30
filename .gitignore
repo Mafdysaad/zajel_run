@@ -49,4 +49,19 @@ app.*.map.json
 
 # Google Maps API Key
 /android/secrets.properties
+# Android signing keys
+*.jks
+*.keystore
+key.properties
+# Android local configuration
+/android/local.properties
 
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Signing credentials
+*.jks
+*.keystore
+key.properties
