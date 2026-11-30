@@ -9,13 +9,6 @@ class ServerFailure extends Failure {
   const ServerFailure(super.message);
 
   factory ServerFailure.fromDioException(DioException e) {
-    print("===== DIO ERROR =====");
-    print("TYPE: ${e.type}");
-    print("MESSAGE: ${e.message}");
-    print("STATUS: ${e.response?.statusCode}");
-    print("DATA: ${e.response?.data}");
-    print("=====================");
-
     switch (e.type) {
       case DioExceptionType.connectionTimeout:
         return const ServerFailure('Connection Timeout');
@@ -50,11 +43,6 @@ class ServerFailure extends Failure {
   }
 
   factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
-    print("===== RESPONSE ERROR =====");
-    print("STATUS CODE: $statusCode");
-    print("RESPONSE: $response");
-    print("==========================");
-
     switch (statusCode) {
       case 400:
         return ServerFailure('Bad request');
@@ -65,8 +53,8 @@ class ServerFailure extends Failure {
       case 403:
         return ServerFailure('Forbidden (API blocked)');
 
-      // case 404:
-      //   return const ServerFailure('City name is incorrect.');
+      case 422:
+        return ServerFailure(response["message"]);
 
       case 429:
         return const ServerFailure('API limit reached');
