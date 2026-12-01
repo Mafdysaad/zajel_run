@@ -598,6 +598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Confirm password'**
   String get confirmpassword;
+
+  /// No description provided for @privacyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept the Privacy Policy and User Agreement.'**
+  String get privacyRequired;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

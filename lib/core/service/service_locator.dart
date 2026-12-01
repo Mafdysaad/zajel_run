@@ -6,6 +6,7 @@ import 'package:zajel_run/core/network/api_constants.dart';
 
 import 'package:zajel_run/core/network/api_interceptor.dart';
 import 'package:zajel_run/core/network/api_client.dart';
+import 'package:zajel_run/features/auth/data/data_sources/remoteDataSource.dart';
 import 'package:zajel_run/features/auth/data/repo/auth_repository_impl.dart';
 import 'package:zajel_run/features/auth/domain/repo/auth_repository.dart';
 import 'package:zajel_run/features/auth/domain/usecase/register_use_case.dart';
@@ -24,6 +25,9 @@ Future<void> setup() async {
       dio: getIt<Dio>()
         ..interceptors.add(ApiInterceptor(tokenManager: getIt<TokenManager>())),
     ),
+  );
+  getIt.registerSingleton<Remotedatasource>(
+    Remotedatasource(apiClient: getIt()),
   );
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(remotedatasource: getIt(), tokenManager: getIt()),

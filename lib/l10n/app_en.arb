@@ -82,6 +82,7 @@
   "logoutTitle": "Logout?",
   "logoutMessage": "Are you sure you want to log out of your account?",
   "notifications" : "Notifications",
-  "confirmpassword" : "Confirm password"
+  "confirmpassword" : "Confirm password",
+  "privacyRequired": "You must accept the Privacy Policy and User Agreement."
 
 }

@@ -5,6 +5,8 @@ class CustomTextField extends StatefulWidget {
   final IconData icon;
   final IconData? suffixIcon;
   final TextInputType? keyboardtype;
+  final TextEditingController controller;
+  final String? Function(String?)? validator;
 
   const CustomTextField({
     super.key,
@@ -12,6 +14,8 @@ class CustomTextField extends StatefulWidget {
     required this.title,
     required this.icon,
     required this.keyboardtype,
+    required this.controller,
+    required this.validator,
   });
 
   @override
@@ -19,19 +23,17 @@ class CustomTextField extends StatefulWidget {
 }
 
 class _CustomTextFieldState extends State<CustomTextField> {
-  late final TextEditingController controller;
   late final FocusNode focusNode;
 
   @override
   void initState() {
     super.initState();
-    controller = TextEditingController();
+
     focusNode = FocusNode();
   }
 
   @override
   void dispose() {
-    controller.dispose();
     focusNode.dispose();
     super.dispose();
   }
@@ -40,13 +42,20 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 65,
-      child: TextField(
-        controller: controller,
+      height: 95,
+      child: TextFormField(
+        controller: widget.controller,
+        validator: widget.validator,
         focusNode: focusNode,
         obscureText: widget.suffixIcon != null ? show : false,
         keyboardType: widget.keyboardtype,
         decoration: InputDecoration(
+          helperText: ' ',
+          errorStyle: const TextStyle(
+            color: Colors.red,
+            fontSize: 12,
+            height: 1,
+          ),
           labelText: widget.title,
           suffixIcon: InkWell(
             child: Icon(widget.suffixIcon),

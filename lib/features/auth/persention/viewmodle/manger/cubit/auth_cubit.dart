@@ -9,9 +9,7 @@ class AuthCubit extends Cubit<AuthState> {
   AuthCubit({required this.registerUseCase}) : super(const AuthInitial());
 
   Future<void> register(Object data) async {
-    if (state is AuthLoading) return;
-
-    emit(const AuthLoading());
+    emit(const RegisterLoading());
 
     final result = await registerUseCase(data);
 

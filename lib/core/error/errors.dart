@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/rendering.dart';
 
 abstract class Failure {
   final String message;
@@ -54,7 +55,15 @@ class ServerFailure extends Failure {
         return ServerFailure('Forbidden (API blocked)');
 
       case 422:
-        return ServerFailure(response["message"]);
+        final errors = response['errors'] as Map<String, dynamic>;
+
+        final firstError = errors.values.first;
+
+        return ServerFailure(
+          firstError is List
+              ? firstError.first.toString()
+              : firstError.toString(),
+        );
 
       case 429:
         return const ServerFailure('API limit reached');

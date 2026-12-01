@@ -82,6 +82,7 @@
   "logoutTitle": "تسجيل الخروج؟",
   "logoutMessage": "هل أنت متأكد أنك تريد تسجيل الخروج من حسابك؟",
   "notifications":"الاشعارات",
-  "confirmpassword" : "تأكيد كلمة المرور"
+  "confirmpassword" : "تأكيد كلمة المرور",
+  "privacyRequired": "يجب الموافقة على سياسة الخصوصية واتفاقية المستخدم."
 
 }

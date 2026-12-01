@@ -1,6 +1,5 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
+import 'package:zajel_run/core/utils/responsive_size.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
 
 class CustomRememberMe extends StatelessWidget {
@@ -42,7 +41,10 @@ class CustomRememberMe extends StatelessWidget {
             const SizedBox(width: 5),
             Text(
               l10n.rememberMe,
-              style: TextStyle(fontSize: 15, color: Color(0xFF444444)),
+              style: TextStyle(
+                fontSize: responsivesize(context, fontsize: 15),
+                color: Color(0xFF444444),
+              ),
             ),
           ],
         ),
@@ -52,7 +54,7 @@ class CustomRememberMe extends StatelessWidget {
           child: Text(
             l10n.forgotPassword,
             style: TextStyle(
-              fontSize: 16,
+              fontSize: responsivesize(context, fontsize: 15),
               color: Color(0xFF17677A),
               fontWeight: FontWeight.w500,
             ),

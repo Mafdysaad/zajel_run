@@ -30,6 +30,9 @@ abstract class Approutes {
       // Authentication Shell
       ShellRoute(
         builder: (context, state, child) {
+          print(
+            '=============>AuthCubit registered: ${getIt.isRegistered<AuthCubit>()}',
+          );
           return BlocProvider(create: (_) => getIt<AuthCubit>(), child: child);
         },
         routes: [

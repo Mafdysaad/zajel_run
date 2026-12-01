@@ -6,8 +6,9 @@ class CustomButtom extends StatelessWidget {
   final Color backgroundColor;
   final Color textColor;
   final String title;
-  final Function()? onpressed;
+  final VoidCallback? onpressed;
   final double? width;
+  final bool loading;
 
   const CustomButtom({
     required this.backgroundColor,
@@ -15,6 +16,7 @@ class CustomButtom extends StatelessWidget {
     required this.title,
     this.width,
     this.onpressed,
+    this.loading = false,
     super.key,
   });
 
@@ -24,25 +26,33 @@ class CustomButtom extends StatelessWidget {
       height: 60,
       width: width,
       child: ElevatedButton(
-        onPressed: onpressed,
+        onPressed: loading ? () {} : onpressed,
         style: ElevatedButton.styleFrom(
           backgroundColor: backgroundColor,
           foregroundColor: textColor,
           elevation: 1,
-
           shape: RoundedRectangleBorder(
-            side: BorderSide(width: .5),
+            side: const BorderSide(width: .5),
             borderRadius: BorderRadius.circular(10),
           ),
         ),
+        child: loading
+            ? SizedBox(
+                width: 24,
+                height: 24,
 
-        child: Text(
-          title,
-          style: Fontstyle.openSansBold19(context).copyWith(
-            fontSize: responsivesize(context, fontsize: 20),
-            color: textColor,
-          ),
-        ),
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: Colors.white,
+                ),
+              )
+            : Text(
+                title,
+                style: Fontstyle.openSansBold19(context).copyWith(
+                  fontSize: responsivesize(context, fontsize: 20),
+                  color: textColor,
+                ),
+              ),
       ),
     );
   }

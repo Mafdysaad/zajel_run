@@ -25,6 +25,10 @@ class RegisterSuccess extends AuthState {
   List<Object?> get props => [registerModel];
 }
 
+class RegisterLoading extends AuthState {
+  const RegisterLoading();
+}
+
 class AuthFailure extends AuthState {
   final String message;
 

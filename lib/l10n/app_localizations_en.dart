@@ -259,4 +259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get confirmpassword => 'Confirm password';
+
+  @override
+  String get privacyRequired => 'You must accept the Privacy Policy and User Agreement.';
 }

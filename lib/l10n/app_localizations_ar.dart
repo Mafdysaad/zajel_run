@@ -259,4 +259,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get confirmpassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get privacyRequired => 'يجب الموافقة على سياسة الخصوصية واتفاقية المستخدم.';
 }
