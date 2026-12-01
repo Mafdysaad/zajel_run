@@ -1,5 +1,6 @@
 import 'package:dartz/dartz.dart';
 import 'package:zajel_run/features/auth/data/data_sources/remoteDataSource.dart';
+import 'package:zajel_run/features/auth/data/models/login_model/login_model.dart';
 import 'package:zajel_run/features/auth/data/models/register_model/register_model.dart';
 import 'package:zajel_run/features/auth/domain/repo/auth_repository.dart';
 import 'package:zajel_run/core/auth/token_manager.dart';
@@ -19,6 +20,14 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<Either<Failure, RegisterModel>> register(Object data) async {
     return ErrorHandler.execute(() async {
       final response = await remotedatasource.register(data);
+      await tokenManager.saveLaravelToken(response.data!.token!);
+      return response;
+    });
+  }
+
+  Future<Either<Failure, LoginModel>> login(Object data) async {
+    return ErrorHandler.execute(() async {
+      final response = await remotedatasource.login(data);
       await tokenManager.saveLaravelToken(response.data!.token!);
       return response;
     });

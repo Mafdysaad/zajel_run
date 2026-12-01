@@ -182,7 +182,7 @@ class _SinupState extends State<Sinup> {
                     title: l10n.createAccount,
                     loading: isLoading,
                     onpressed: isLoading
-                        ? null
+                        ? () {}
                         : () {
                             if (!isPrivacyAccepted) {
                               setState(() {

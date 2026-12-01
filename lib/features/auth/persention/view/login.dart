@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:zajel_run/core/const/colors/colors_app.dart';
 import 'package:zajel_run/core/function/validinput.dart';
 import 'package:zajel_run/core/utils/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
+import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
+import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_state.dart';
 
 import 'package:zajel_run/l10n/app_localizations.dart';
 import 'package:zajel_run/features/auth/persention/view/widgets/custom_option.dart';
@@ -39,77 +42,117 @@ class _LoginPageState extends State<LoginPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      body: Background(
-        height: 940,
-        appbarflex: 1,
-        bodyflex: 3,
-        appbarchild: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.end,
-          children: [
-            Text(
-              l10n.welcomeBack,
-              textAlign: TextAlign.left,
-              style: Fontstyle.openSansBold38(context),
-            ),
-          ],
-        ),
-        bodychild: Form(
-          key: formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: 15),
-              CustomTextField(
-                icon: Icons.mail_outline,
-                controller: emailcontroller,
-                title: l10n.emailAddress,
-                keyboardtype: TextInputType.emailAddress,
-                validator: (val) => Validators.validInput(val!, 30, 5, 'email'),
-              ),
+      body: BlocConsumer<AuthCubit, AuthState>(
+        listener: (context, state) {
+          if (state is LoginSuccess) {
+            context.go(Approutes.kHomeRoute);
+          }
 
-              CustomTextField(
-                icon: Icons.lock,
-                title: l10n.password,
-                controller: passwordcontroller,
-                keyboardtype: TextInputType.visiblePassword,
-                validator: (val) =>
-                    Validators.validInput(val!, 14, 8, 'loginPassword'),
+          if (state is AuthFailure) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(state.message)));
+          }
+        },
+        builder: (context, state) {
+          final isLoading = state is LoginLoading;
+          return Stack(
+            children: [
+              Background(
+                height: 940,
+                appbarflex: 1,
+                bodyflex: 3,
+                appbarchild: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text(
+                      l10n.welcomeBack,
+                      textAlign: TextAlign.left,
+                      style: Fontstyle.openSansBold38(context),
+                    ),
+                  ],
+                ),
+                bodychild: Form(
+                  key: formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: 15),
+                      CustomTextField(
+                        icon: Icons.mail_outline,
+                        controller: emailcontroller,
+                        title: l10n.emailAddress,
+                        keyboardtype: TextInputType.emailAddress,
+                        validator: (val) =>
+                            Validators.validateEmailOrPhone(val),
+                      ),
+
+                      CustomTextField(
+                        icon: Icons.lock,
+                        title: l10n.password,
+                        controller: passwordcontroller,
+
+                        suffixIcon: Icons.visibility_off_outlined,
+                        keyboardtype: TextInputType.visiblePassword,
+                        validator: (val) =>
+                            Validators.validInput(val!, 14, 8, 'loginPassword'),
+                      ),
+                      SizedBox(height: 10),
+                      CustomRememberMe(
+                        rememberMe: true,
+                        onRememberChanged: (v) {},
+                        onForgotPasswordTap: () {
+                          context.push(Approutes.kForgetpassword);
+                        },
+                      ),
+                      SizedBox(height: 30),
+                      CustomButtom(
+                        backgroundColor: Color(ColorsApp.appBarColor),
+                        width: double.infinity,
+                        textColor: Colors.white,
+                        title: l10n.login,
+                        onpressed: () {
+                          if (formKey.currentState!.validate()) {
+                            context.read<AuthCubit>().login({
+                              "login": emailcontroller.text.trim(),
+                              "password": passwordcontroller.text,
+                              "device_name": "flutter_ios",
+                            });
+                          }
+                        },
+                      ),
+                      CustomOR(),
+                      SizedBox(height: 20),
+                      Customoption(),
+                      SizedBox(height: 30),
+                      Cusomsingup(
+                        textone: l10n.dontHaveAnAccount,
+                        textwo: l10n.createAccount,
+                        onTap: () {
+                          context.push(Approutes.kSinup);
+                        },
+                      ),
+                    ],
+                  ),
+                ),
               ),
-              SizedBox(height: 10),
-              CustomRememberMe(
-                rememberMe: true,
-                onRememberChanged: (v) {},
-                onForgotPasswordTap: () {
-                  context.push(Approutes.kForgetpassword);
-                },
-              ),
-              SizedBox(height: 30),
-              CustomButtom(
-                backgroundColor: Color(ColorsApp.appBarColor),
-                width: double.infinity,
-                textColor: Colors.white,
-                title: l10n.login,
-                onpressed: () {
-                  if (formKey.currentState!.validate()) {
-                    context.push(Approutes.kHomeRoute);
-                  }
-                },
-              ),
-              CustomOR(),
-              SizedBox(height: 20),
-              Customoption(),
-              SizedBox(height: 30),
-              Cusomsingup(
-                textone: l10n.dontHaveAnAccount,
-                textwo: l10n.createAccount,
-                onTap: () {
-                  context.push(Approutes.kSinup);
-                },
-              ),
+              if (isLoading)
+                Positioned.fill(
+                  child: AbsorbPointer(
+                    absorbing: true,
+                    child: Container(
+                      color: Colors.black.withValues(alpha: 0.35),
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFF246775),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
             ],
-          ),
-        ),
+          );
+        },
       ),
     );
   }

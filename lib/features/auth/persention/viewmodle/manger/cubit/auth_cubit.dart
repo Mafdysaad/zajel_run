@@ -1,12 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:zajel_run/features/auth/domain/usecase/login_use_case.dart';
 import 'package:zajel_run/features/auth/domain/usecase/register_use_case.dart';
 
 import 'auth_state.dart';
 
 class AuthCubit extends Cubit<AuthState> {
   final RegisterUseCase registerUseCase;
-
-  AuthCubit({required this.registerUseCase}) : super(const AuthInitial());
+  final LoginUseCase loginUseCase;
+  AuthCubit({required this.registerUseCase, required this.loginUseCase})
+    : super(const AuthInitial());
 
   Future<void> register(Object data) async {
     emit(const RegisterLoading());
@@ -19,6 +21,21 @@ class AuthCubit extends Cubit<AuthState> {
       },
       (registerModel) {
         emit(RegisterSuccess(registerModel));
+      },
+    );
+  }
+
+  Future<void> login(Object data) async {
+    emit(const LoginLoading());
+
+    final result = await loginUseCase(data);
+
+    result.fold(
+      (failure) {
+        emit(AuthFailure(failure.message));
+      },
+      (registerModel) {
+        emit(LoginSuccess(registerModel));
       },
     );
   }

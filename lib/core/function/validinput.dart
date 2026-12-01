@@ -1,4 +1,24 @@
 class Validators {
+  static String? validateEmailOrPhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Email or phone number is required';
+    }
+
+    final input = value.trim();
+
+    // Email validation
+    final emailRegex = RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
+
+    // Egyptian phone number validation
+    final phoneRegex = RegExp(r'^(01)[0125][0-9]{8}$');
+
+    if (emailRegex.hasMatch(input) || phoneRegex.hasMatch(input)) {
+      return null;
+    }
+
+    return 'Enter a valid email or phone number';
+  }
+
   static String? validInput(
     String? value,
     int max,

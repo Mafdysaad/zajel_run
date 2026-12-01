@@ -49,7 +49,7 @@ class ServerFailure extends Failure {
         return ServerFailure('Bad request');
 
       case 401:
-        return ServerFailure('Unauthorized (check API key)');
+        return ServerFailure('email or password is wrong');
 
       case 403:
         return ServerFailure('Forbidden (API blocked)');
