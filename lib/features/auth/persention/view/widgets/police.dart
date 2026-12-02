@@ -2,10 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:zajel_run/core/utils/responsive_size.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
 
-import 'package:flutter/material.dart';
-import 'package:zajel_run/core/utils/responsive_size.dart';
-import 'package:zajel_run/l10n/app_localizations.dart';
-
 class CustomAgreementCheckbox extends StatelessWidget {
   final bool value;
   final ValueChanged<bool?> onChanged;

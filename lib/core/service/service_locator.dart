@@ -9,6 +9,7 @@ import 'package:zajel_run/core/network/api_client.dart';
 import 'package:zajel_run/features/auth/data/data_sources/remoteDataSource.dart';
 import 'package:zajel_run/features/auth/data/repo/auth_repository_impl.dart';
 import 'package:zajel_run/features/auth/domain/repo/auth_repository.dart';
+import 'package:zajel_run/features/auth/domain/usecase/forgot_password_use_case.dart';
 import 'package:zajel_run/features/auth/domain/usecase/login_use_case.dart';
 import 'package:zajel_run/features/auth/domain/usecase/register_use_case.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
@@ -36,8 +37,15 @@ Future<void> setup() async {
 
   getIt.registerLazySingleton(() => RegisterUseCase(authRepository: getIt()));
   getIt.registerLazySingleton(() => LoginUseCase(authRepository: getIt()));
+  getIt.registerLazySingleton(
+    () => ForgotPasswordUseCase(authRepository: getIt()),
+  );
 
   getIt.registerFactory(
-    () => AuthCubit(registerUseCase: getIt(), loginUseCase: getIt()),
+    () => AuthCubit(
+      registerUseCase: getIt(),
+      loginUseCase: getIt(),
+      forgotPasswordUseCase: getIt(),
+    ),
   );
 }

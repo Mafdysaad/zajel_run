@@ -81,10 +81,13 @@ class _VerifyAccountState extends State<VerifyAccount> {
               ],
             ),
             Spacer(),
-            Text(
-              l10n.verifyYourAccount,
-              textAlign: TextAlign.left,
-              style: Fontstyle.openSansBold38(context),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                l10n.verifyYourAccount,
+                textAlign: TextAlign.left,
+                style: Fontstyle.openSansBold38(context),
+              ),
             ),
           ],
         ),

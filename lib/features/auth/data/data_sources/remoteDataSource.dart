@@ -16,4 +16,9 @@ class Remotedatasource {
     var respons = await apiClient.post(ApiEndpoints.login, data);
     return LoginModel.fromJson(respons.data);
   }
+
+  Future<String> forgotpassword(Object data) async {
+    var respons = await apiClient.post(ApiEndpoints.forgotPassword, data);
+    return respons.data["message"];
+  }
 }

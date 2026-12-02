@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/app.dart';
 import 'package:zajel_run/core/service/service_locator.dart';
-import 'package:zajel_run/features/auth/persention/view/forgetpassword.dart';
+import 'package:zajel_run/features/auth/persention/view/forgotpassword.dart';
 import 'package:zajel_run/features/auth/persention/view/login.dart';
 import 'package:zajel_run/features/auth/persention/view/sinup.dart';
 import 'package:zajel_run/features/auth/persention/view/verify_account.dart';
@@ -40,7 +40,7 @@ abstract class Approutes {
           GoRoute(path: kLogin, builder: (context, state) => const LoginPage()),
           GoRoute(
             path: kForgetpassword,
-            builder: (context, state) => const Forgetpassword(),
+            builder: (context, state) => const Forgotpassword(),
           ),
           GoRoute(
             path: kverifyAccount,

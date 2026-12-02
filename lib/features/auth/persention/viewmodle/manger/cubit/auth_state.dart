@@ -56,7 +56,7 @@ class ForgotPasswordLoading extends AuthState {
 }
 
 class ForgotPasswordSuccess extends AuthState {
-  const ForgotPasswordSuccess();
+  const ForgotPasswordSuccess(String message);
 }
 
 // Failure
