@@ -262,4 +262,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyRequired => 'You must accept the Privacy Policy and User Agreement.';
+
+  @override
+  String get lang => 'en';
+
+  @override
+  String get resetPasswordTitle => 'Reset Your Password';
+
+  @override
+  String get resetPasswordSubtitle => 'Enter the 6-digit code sent to your email to continue resetting your password.';
 }

@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
+import 'package:zajel_run/core/enum/user_role.dart';
 import 'package:zajel_run/core/function/validinput.dart';
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/features/auth/persention/view/widgets/custom_singup.dart';
 import 'package:zajel_run/features/auth/persention/view/widgets/police.dart';
@@ -50,7 +51,13 @@ class _SinupState extends State<Sinup> {
         child: BlocConsumer<AuthCubit, AuthState>(
           listener: (context, state) {
             if (state is RegisterSuccess) {
-              context.push(Approutes.kHomeRoute);
+              context.push(
+                Approutes.kverifyAccount,
+                extra: {
+                  'email': emailController.text.trim(),
+                  'purpose': OtpPurpose.register,
+                },
+              );
             }
 
             if (state is AuthFailure) {
@@ -206,6 +213,7 @@ class _SinupState extends State<Sinup> {
                               "password": passwordController.text,
                               "password_confirmation":
                                   confirmPasswordController.text,
+                              "lang": "en",
                               "device_name": "flutter_android",
                             });
                           },

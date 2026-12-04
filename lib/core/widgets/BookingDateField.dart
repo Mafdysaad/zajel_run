@@ -25,11 +25,13 @@ class _BookingDateFieldState extends State<BookingDateField> {
             borderRadius: BorderRadius.circular(20),
           ),
           content: SizedBox(
-            width: double.infinity,
+            width: 600,
+            height: 400,
             child: SfDateRangePicker(
               view: DateRangePickerView.month,
               selectionMode: DateRangePickerSelectionMode.single,
               minDate: DateTime.now(),
+              maxDate: DateTime.now().add(Duration(days: 2)),
               initialSelectedDate: selectedDate,
               selectionColor: Color(ColorsApp.appBarColor),
               todayHighlightColor: Colors.deepOrange,

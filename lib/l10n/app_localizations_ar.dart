@@ -262,4 +262,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyRequired => 'يجب الموافقة على سياسة الخصوصية واتفاقية المستخدم.';
+
+  @override
+  String get lang => 'ar';
+
+  @override
+  String get resetPasswordTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get resetPasswordSubtitle => 'أدخل رمز التحقق المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني للمتابعة في إعادة تعيين كلمة المرور.';
 }

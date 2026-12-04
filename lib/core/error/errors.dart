@@ -55,7 +55,7 @@ class ServerFailure extends Failure {
         return ServerFailure('Forbidden (API blocked)');
 
       case 422:
-        final errors = response['errors'] as Map<String, dynamic>;
+        final errors = response['message'] as Map<String, dynamic>;
 
         final firstError = errors.values.first;
 

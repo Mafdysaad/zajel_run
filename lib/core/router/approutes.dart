@@ -3,18 +3,22 @@ import 'package:zajel_run/app.dart';
 import 'package:zajel_run/core/service/service_locator.dart';
 import 'package:zajel_run/features/auth/persention/view/forgotpassword.dart';
 import 'package:zajel_run/features/auth/persention/view/login.dart';
+import 'package:zajel_run/features/auth/persention/view/resetPassword.dart';
 import 'package:zajel_run/features/auth/persention/view/sinup.dart';
 import 'package:zajel_run/features/auth/persention/view/verify_account.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
+import 'package:zajel_run/features/driver/driverApp.dart';
+import 'package:zajel_run/features/driver/pages/trip_details_page.dart';
 import 'package:zajel_run/features/passenger/homepage/notifiction_screen.dart';
 import 'package:zajel_run/features/passenger/homepage/widgets/notifictionModel.dart';
 import 'package:zajel_run/features/passenger/splash/splash.dart';
 import 'package:zajel_run/features/passenger/ticket/widgets/ticetdatiels.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:zajel_run/features/supervisor/supervisorHome.dart';
 
 abstract class Approutes {
-  static String kHomeRoute = '/homepage';
+  static String kPassangerHome = '/passangerhome';
   static String kTicetdatiels = '/kTicetdatiels';
   static String kNotifictionScreen = '/KnotifictionScreen';
 
@@ -22,6 +26,10 @@ abstract class Approutes {
   static String kLogin = '/Login';
   static String kForgetpassword = '/Forgetpassword';
   static String kverifyAccount = '/verifyAccount';
+  static String kSupervisorHome = '/supervisorhome';
+  static String kDriverHome = '/driverhome';
+  static String kTripDetailsPage = '/TripDetailsPage';
+  static String kResetPassword = '/ResetPassword';
 
   static final GoRouter routes = GoRouter(
     routes: [
@@ -44,13 +52,26 @@ abstract class Approutes {
           ),
           GoRoute(
             path: kverifyAccount,
-            builder: (context, state) => const VerifyAccount(),
+            builder: (context, state) =>
+                VerifyAccount(email: state.extra as String),
+          ),
+          GoRoute(
+            path: kResetPassword,
+            builder: (context, state) => const Resetpassword(),
           ),
         ],
       ),
 
       // Main App
-      GoRoute(path: kHomeRoute, builder: (context, state) => const App()),
+      GoRoute(path: kPassangerHome, builder: (context, state) => const App()),
+      GoRoute(
+        path: kDriverHome,
+        builder: (context, state) => const DriverApp(),
+      ),
+      GoRoute(
+        path: kSupervisorHome,
+        builder: (context, state) => const Supervisorhome(),
+      ),
 
       GoRoute(
         path: kNotifictionScreen,
@@ -81,6 +102,10 @@ abstract class Approutes {
       GoRoute(
         path: kTicetdatiels,
         builder: (context, state) => const Ticetdatiels(),
+      ),
+      GoRoute(
+        path: kTripDetailsPage,
+        builder: (context, state) => const TripDetailsPage(),
       ),
     ],
   );

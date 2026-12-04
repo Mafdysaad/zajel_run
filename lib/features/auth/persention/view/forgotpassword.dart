@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:zajel_run/core/const/colors/colors_app.dart';
+import 'package:zajel_run/core/enum/user_role.dart';
 import 'package:zajel_run/core/function/validinput.dart';
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_state.dart';
@@ -38,7 +39,13 @@ class _VerifyAccountState extends State<Forgotpassword> {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is ForgotPasswordSuccess) {
-            context.go(Approutes.kverifyAccount);
+            context.go(
+              Approutes.kverifyAccount,
+              extra: {
+                'email': emailcontroller.text.trim(),
+                'purpose': OtpPurpose.resetPassword,
+              },
+            );
           }
           if (state is AuthFailure) {
             ScaffoldMessenger.of(context)

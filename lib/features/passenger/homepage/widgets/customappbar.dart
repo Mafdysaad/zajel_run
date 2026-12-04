@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart' show Fontstyle;
 import 'package:zajel_run/features/passenger/homepage/widgets/notifiction_icon.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';

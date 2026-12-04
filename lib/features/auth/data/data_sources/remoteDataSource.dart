@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:zajel_run/features/auth/data/models/login_model/login_model.dart';
 import 'package:zajel_run/features/auth/data/models/register_model/register_model.dart';
 import 'package:zajel_run/core/network/api_client.dart';
@@ -20,5 +21,9 @@ class Remotedatasource {
   Future<String> forgotpassword(Object data) async {
     var respons = await apiClient.post(ApiEndpoints.forgotPassword, data);
     return respons.data["message"];
+  }
+
+  Future<void> verifyRessetOtp(Object data) async {
+    await apiClient.post(ApiEndpoints.verifyResetOTp, data);
   }
 }

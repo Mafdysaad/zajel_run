@@ -3,8 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'package:zajel_run/core/const/colors/colors_app.dart';
+import 'package:zajel_run/core/enum/user_role.dart';
 import 'package:zajel_run/core/function/validinput.dart';
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_cubit.dart';
 import 'package:zajel_run/features/auth/persention/viewmodle/manger/cubit/auth_state.dart';
@@ -45,7 +46,19 @@ class _LoginPageState extends State<LoginPage> {
       body: BlocConsumer<AuthCubit, AuthState>(
         listener: (context, state) {
           if (state is LoginSuccess) {
-            context.go(Approutes.kHomeRoute);
+            var role = UserRole.fromString(state.loginModel.data!.user!.role!);
+            switch (role) {
+              case UserRole.passenger:
+                context.go(Approutes.kPassangerHome);
+                break;
+              case UserRole.driver:
+                context.go(Approutes.kDriverHome);
+                break;
+
+              case UserRole.supervisor:
+                context.go(Approutes.kSupervisorHome);
+                break;
+            }
           }
 
           if (state is AuthFailure) {

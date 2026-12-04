@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:zajel_run/core/service/service_locator.dart';
 
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
 
 void main() async {

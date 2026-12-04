@@ -1,4 +1,5 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:zajel_run/features/auth/data/data_sources/remoteDataSource.dart';
 
 import 'package:zajel_run/features/auth/data/models/login_model/login_model.dart';
@@ -40,6 +41,13 @@ class AuthRepositoryImpl extends AuthRepository {
     return ErrorHandler.execute(() async {
       final response = await remotedatasource.forgotpassword(data);
       return response;
+    });
+  }
+
+  @override
+  Future<Either<Failure, void>> verifyRessetOtp(Object data) async {
+    return ErrorHandler.execute(() async {
+      await remotedatasource.verifyRessetOtp(data);
     });
   }
 }

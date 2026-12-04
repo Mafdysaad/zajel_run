@@ -604,6 +604,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You must accept the Privacy Policy and User Agreement.'**
   String get privacyRequired;
+
+  /// No description provided for @lang.
+  ///
+  /// In en, this message translates to:
+  /// **'en'**
+  String get lang;
+
+  /// No description provided for @resetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Your Password'**
+  String get resetPasswordTitle;
+
+  /// No description provided for @resetPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to your email to continue resetting your password.'**
+  String get resetPasswordSubtitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:zajel_run/core/const/colors/colors_app.dart';
-import 'package:zajel_run/core/utils/approutes.dart';
+import 'package:zajel_run/core/router/approutes.dart';
 import 'package:zajel_run/core/utils/fontStryle.dart';
 import 'package:zajel_run/l10n/app_localizations.dart';
 import 'package:zajel_run/features/passenger/profile/widgets/accountItems.dart';

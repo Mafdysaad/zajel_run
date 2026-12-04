@@ -9,6 +9,7 @@ class ApiEndpoints {
   static const String changePassword = '/auth/change-password';
   static const String logoutAll = '/auth/logout-all';
   static const String forgotPassword = '/auth/forgot-password';
+  static const String verifyResetOTp = '/auth/verify-reset-otp';
   static const String resetPassword = '/auth/reset-password';
 
   // Profile
